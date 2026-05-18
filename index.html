@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashCard Master - Learn Smarter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+
+            <div class="login-box">
+                <div class="login-header">
+                    <div class="logo-icon">🎓</div>
+                    <h1>FlashCard Master</h1>
+                    <p class="subtitle">Learn smarter with AI-powered flashcards</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <span class="label-icon">👤</span>
+                            Username
+                        </label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                        <span class="focus-border"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <span class="label-icon">🔐</span>
+                            Password
+                        </label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <span class="focus-border"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-large">
+                        <span class="btn-text">Login</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <p class="toggle-text">
+                    Don't have an account? 
+                    <a href="#" onclick="toggleLoginSignup(event)">Create one</a>
+                </p>
+                
+                <div id="signupForm" class="signup-form hidden">
+                    <h2>Create Your Account</h2>
+                    <div class="form-group">
+                        <label for="signupUsername">
+                            <span class="label-icon">👤</span>
+                            Username
+                        </label>
+                        <input type="text" id="signupUsername" placeholder="Choose a username" required>
+                        <span class="focus-border"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">
+                            <span class="label-icon">🔐</span>
+                            Password
+                        </label>
+                        <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+                        <span class="focus-border"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupConfirm">
+                            <span class="label-icon">✓</span>
+                            Confirm Password
+                        </label>
+                        <input type="password" id="signupConfirm" placeholder="Confirm your password" required>
+                        <span class="focus-border"></span>
+                    </div>
+                    
+                    <button type="button" class="btn-primary btn-large" onclick="signup()">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-icon">+</span>
+                    </button>
+                    <button type="button" class="btn-secondary btn-large" onclick="toggleLoginSignup(event)">
+                        Back to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Page -->
+    <div id="appPage" class="page">
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="nav-logo">
+                    <span class="logo-text">🎓</span>
+                    <h2>FlashCard Master</h2>
+                </div>
+            </div>
+            <div class="nav-right">
+                <span id="currentUser" class="user-info"></span>
+                <button class="btn-logout" onclick="logout()">
+                    <span>Logout</span>
+                    <span class="logout-icon">👋</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="app-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📚 Your Decks</h3>
+                    <div id="decksList" class="decks-list"></div>
+                </div>
+                <button class="btn-primary btn-add-deck" onclick="showUploadSection()">
+                    <span class="add-icon">+</span>
+                    New Deck
+                </button>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Upload Section -->
+                <section id="uploadSection" class="section" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="gradient-text">Create New Deck</h2>
+                        <p class="section-subtitle">Upload a document and let AI create flashcards</p>
+                    </div>
+                    
+                    <div class="upload-container">
+                        <div class="upload-box">
+                            <div class="upload-animation">
+                                <div class="upload-icon">📄</div>
+                            </div>
+                            <h3>Upload Your Document</h3>
+                            <p>Supported formats: TXT, PDF, DOCX</p>
+                            
+                            <input type="file" id="fileInput" accept=".txt,.pdf,.docx" style="display: none;">
+                            <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                                <span class="upload-btn-icon">📤</span>
+                                Choose File
+                            </button>
+                            <p id="fileName" class="file-name"></p>
+                            
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label for="deckName">
+                                        <span class="label-icon">✨</span>
+                                        Deck Name
+                                    </label>
+                                    <input type="text" id="deckName" placeholder="e.g., Biology Chapter 3">
+                                    <span class="focus-border"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="deckDescription">
+                                        <span class="label-icon">📝</span>
+                                        Description (optional)
+                                    </label>
+                                    <textarea id="deckDescription" placeholder="Add a description..."></textarea>
+                                    <span class="focus-border"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn-primary btn-large" onclick="processDeck()" id="processBtn">
+                                    <span class="btn-text">Generate Flashcards</span>
+                                    <span class="btn-icon">✨</span>
+                                </button>
+                                <button class="btn-secondary" onclick="showDecksList()">Cancel</button>
+                            </div>
+                        </div>
+                        
+                        <div id="loadingIndicator" class="loading" style="display: none;">
+                            <div class="loading-animation">
+                                <div class="spinner"></div>
+                                <div class="spinner-2"></div>
+                                <div class="spinner-3"></div>
+                            </div>
+                            <p class="loading-text">Processing your document...</p>
+                            <p class="loading-subtext">This may take a few seconds</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Decks List Section -->
+                <section id="decksListSection" class="section">
+                    <div class="section-header">
+                        <h2 class="gradient-text">Your Learning Decks</h2>
+                        <p class="section-subtitle">Select a deck to start studying</p>
+                    </div>
+                    
+                    <div id="decksGrid" class="decks-grid"></div>
+                    
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-animation">📚</div>
+                        <p>No decks yet. Create one to get started!</p>
+                        <button class="btn-primary" onclick="showUploadSection()">Create Your First Deck</button>
+                    </div>
+                </section>
+
+                <!-- Study Section -->
+                <section id="studySection" class="section" style="display: none;">
+                    <div class="study-header">
+                        <button class="btn-back" onclick="showDecksList()">
+                            <span class="back-icon">←</span>
+                            Back to Decks
+                        </button>
+                        <h2 id="studyDeckName" class="gradient-text"></h2>
+                        <div class="study-stats">
+                            <div class="stat-item">
+                                <span id="cardProgress" class="stat-number">1/10</span>
+                                <span class="stat-label">Cards</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="study-container">
+                        <div class="flashcard" id="flashcard">
+                            <div class="card-inner" id="cardInner">
+                                <div class="card-front">
+                                    <div class="card-label">Question</div>
+                                    <p id="cardQuestion"></p>
+                                    <div class="flip-hint">Click to reveal answer</div>
+                                </div>
+                                <div class="card-back" style="display: none;">
+                                    <div class="card-label">Answer</div>
+                                    <p id="cardAnswer"></p>
+                                    <div class="flip-hint">Click to see question</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="study-controls">
+                            <button class="btn-control" onclick="previousCard()" title="Previous card">
+                                <span class="control-icon">⬅️</span>
+                                <span>Previous</span>
+                            </button>
+                            <button class="btn-flip" onclick="flipCard()">
+                                <span class="flip-icon">🔄</span>
+                                <span>Flip Card</span>
+                            </button>
+                            <button class="btn-control" onclick="nextCard()" title="Next card">
+                                <span>Next</span>
+                                <span class="control-icon">➡️</span>
+                            </button>
+                        </div>
+                        
+                        <div class="study-actions">
+                            <button class="btn-secondary" onclick="editDeck()">
+                                <span>✏️</span>
+                                Edit Deck
+                            </button>
+                            <button class="btn-danger" onclick="deleteDeck()">
+                                <span>🗑️</span>
+                                Delete Deck
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Edit Section -->
+                <section id="editSection" class="section" style="display: none;">
+                    <div class="section-header">
+                        <button class="btn-back" onclick="showDecksList()">
+                            <span class="back-icon">←</span>
+                            Back
+                        </button>
+                        <h2 class="gradient-text">Edit Deck</h2>
+                    </div>
+                    
+                    <div class="edit-container">
+                        <div class="edit-header">
+                            <div class="form-group">
+                                <label for="editDeckName">
+                                    <span class="label-icon">✨</span>
+                                    Deck Name
+                                </label>
+                                <input type="text" id="editDeckName">
+                                <span class="focus-border"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editDeckDescription">
+                                    <span class="label-icon">📝</span>
+                                    Description
+                                </label>
+                                <textarea id="editDeckDescription"></textarea>
+                                <span class="focus-border"></span>
+                            </div>
+                        </div>
+                        
+                        <div id="cardsEditList" class="cards-edit-list"></div>
+                        
+                        <div class="button-group">
+                            <button class="btn-primary btn-large" onclick="saveEditedDeck()">
+                                <span class="btn-text">Save Changes</span>
+                                <span class="btn-icon">💾</span>
+                            </button>
+                            <button class="btn-secondary" onclick="showDecksList()">Cancel</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
